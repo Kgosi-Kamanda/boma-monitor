@@ -4,9 +4,9 @@
 
 Boma checks your websites, domains and git repositories, and tells you only when something needs you. I built it because I look after several clients at once, and nothing warned me when a domain was about to lapse or when work had never been backed up.
 
-[![A Boma report listing three urgent findings](docs/report.png)](docs/index.html)
+[![A Boma report listing three urgent findings](docs/report.png)](https://kgosi-kamanda.github.io/boma-monitor/)
 
-The sample report above covers companies that don't exist. To see it with working filters, run `npm run demo` and open `docs/index.html`.
+**[Open the live sample report](https://kgosi-kamanda.github.io/boma-monitor/)** and choose red, amber or info to filter it. The companies in it don't exist. To build it yourself, run `npm run demo`.
 
 ## What it checks
 
