@@ -148,5 +148,6 @@ test('report draws the fence from real checks and survives having none', () => {
   assert.ok(html.includes('1 of 1 site is down.'));
   assert.ok(!html.includes('Acme <b>'), 'site names are escaped');
   assert.ok(!renderHtml(base).includes('<figure'), 'no history, no fence');
+  assert.ok(renderHtml({ ...base, findings: [{ ...f('old', 'info'), category: undefined }] }).includes('Other'), 'a finding without a category still renders');
   assert.ok(renderHtml({ findings: [], state: {}, repos: [], sites: [] }).includes('All quiet'));
 });

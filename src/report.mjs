@@ -24,7 +24,8 @@ const LABEL = { red: 'Needs you now', amber: 'Deal with this week', info: 'Worth
 const fmtDate = (t) => (t ? new Date(t).toISOString().slice(0, 10) : '–');
 
 function item(f, { isNew, since, snoozedUntil, open } = {}) {
-  const area = f.category === 'dns' ? 'DNS' : f.category[0].toUpperCase() + f.category.slice(1);
+  const cat = f.category || 'other'; // findings saved by older versions may have none
+  const area = cat === 'dns' ? 'DNS' : cat[0].toUpperCase() + cat.slice(1);
   const who = f.client || area;
   return `
       <details class="item" data-sev="${f.severity}" data-client="${h(f.client ?? '')}"${open ? ' open' : ''}>
@@ -44,7 +45,7 @@ function item(f, { isNew, since, snoozedUntil, open } = {}) {
 function fence(sites, uptime, now) {
   const rings = (sites ?? [])
     .map(({ site }) => ({ name: site.name ?? site.url, url: site.url, st: uptimeStats(uptime, site.url, { now, windowMs: 30 * DAY_MS }) }))
-    .filter((r) => r.st)
+    .filter((r) => r.st?.pct != null)
     .sort((a, b) => a.st.pct - b.st.pct)
     .slice(0, 5);
   if (!rings.length) return '';
