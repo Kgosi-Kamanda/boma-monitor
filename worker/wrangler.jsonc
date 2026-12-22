@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "boma-watch",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // Every 5 minutes, from Cloudflare's network: keeps watching while the Mac sleeps.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  // No database_id: Wrangler creates the database on first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "boma-watch" }],
+  "vars": {
+    // How many failed checks in a row before you're alerted (2 = 10 minutes).
+    "DOWN_AFTER": "2",
+    "NTFY_SERVER": "https://ntfy.sh",
+    "KEEP_DAYS": "35"
+  },
+  // Secrets (wrangler secret put): BOMA_TOKEN, NTFY_TOPIC, optional NTFY_TOKEN,
+  // TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,7 @@
+.env
+node_modules/
+.DS_Store
+*.log
+
+# Your real site list stays on your machine
+boma.config.json

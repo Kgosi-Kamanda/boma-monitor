@@ -1,0 +1,12 @@
+{
+  "name": "boma-watch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "deploy": "./deploy.sh"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}

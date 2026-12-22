@@ -1,0 +1,33 @@
+{
+  "roots": ["~"],
+  "owners": ["your-github-name"],
+  "ignorePaths": [],
+  "sites": [
+    {
+      "name": "Acme",
+      "url": "https://acme.example/",
+      "client": "Acme",
+      "expectText": "Welcome to Acme",
+      "repos": ["~/code/acme-site"],
+      "deploy": {
+        "repo": "~/code/acme-site",
+        "dir": "wp-theme/acme",
+        "url": "https://acme.example/wp-content/themes/acme/",
+        "branch": "main",
+        "build": "./build-zip.sh"
+      }
+    },
+    {
+      "name": "Studio billing",
+      "url": "https://billing.studio.example/",
+      "client": "Own work",
+      "expectHosting": "Vercel",
+      "report": false
+    }
+  ],
+  "alerts": {
+    "macos": { "enabled": true, "minSeverity": "amber" },
+    "clickup": { "enabled": false, "minSeverity": "red" }
+  },
+  "reports": { "from": "Your Name", "website": "studio.example" }
+}
