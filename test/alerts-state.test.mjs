@@ -135,3 +135,18 @@ test('report renders every section and escapes titles', () => {
   assert.ok(!html.includes('<img src=x'));
   for (const s of ['Needs you now', 'Deal with this week', 'Worth knowing']) assert.ok(html.includes(s));
 });
+
+test('report draws the fence from real checks and survives having none', () => {
+  const now = Date.now();
+  const url = 'https://acme.example/';
+  const sites = [{ site: { name: 'Acme <b>', url }, http: { ok: false, error: 'ECONNREFUSED' }, tls: null, domain: null }];
+  const uptime = [{ t: now - 900_000, url, up: true, ms: 200 }, { t: now - 60_000, url, up: false, ms: null }];
+  const base = { findings: [f('site:down:x', 'red')], state: { findings: {} }, repos: [], sites, now };
+  const html = renderHtml({ ...base, uptime });
+  assert.equal(html.match(/<line class="down"/g)?.length, 1);
+  assert.ok(html.includes('1 thing needs you now'));
+  assert.ok(html.includes('1 of 1 site is down.'));
+  assert.ok(!html.includes('Acme <b>'), 'site names are escaped');
+  assert.ok(!renderHtml(base).includes('<figure'), 'no history, no fence');
+  assert.ok(renderHtml({ findings: [], state: {}, repos: [], sites: [] }).includes('All quiet'));
+});

@@ -1,0 +1,32 @@
+name: sample report
+on:
+  schedule:
+    - cron: '23 5 1 * *' # the first of each month, 05:23 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: sample-report
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm run demo
+      - name: Commit the new report
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Rebuild sample report"
+          git push
+      # A push made by a workflow doesn't start a Pages build, so ask for one.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

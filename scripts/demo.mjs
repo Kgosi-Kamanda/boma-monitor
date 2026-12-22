@@ -96,7 +96,7 @@ try {
   };
   const dkim = { resolveTxt: async (n) => { if (n.startsWith('default._domainkey')) return [['v=DKIM1; k=rsa; p=MIIB']]; throw Object.assign(new Error('none'), { code: 'ENOTFOUND' }); },
     resolveCname: async () => { throw Object.assign(new Error('none'), { code: 'ENOTFOUND' }); } };
-  const mail = await mailAuth(['bakery.example', 'clinic.example'], snap, dkim);
+  const mail = await mailAuth(['bakery.example', 'clinic.example'], snap, dkim, { clients: { 'bakery.example': 'Harbour Bakery', 'clinic.example': 'Lakeside Clinic' } });
   findings.push(...mail.findings);
 
   // Thirty days of checks every 15 minutes, with a few outages.
@@ -110,8 +110,7 @@ try {
   // Yesterday's run knew everything except today's outage.
   reconcile(state, findings.filter((f) => !f.key.startsWith('site:down')), now - DAY);
   const { fresh, resolved } = reconcile(state, findings, now);
-  const html = renderHtml({ findings, fresh, resolved, state, repos: infos, sites, uptime, mail: mail.mail, now, durationMs: 0 })
-    .replace('<main>', '<main>\n  <p class="chip" style="display:inline-block;margin:0 0 20px">Sample report. Every company and domain here is invented.</p>')
+  const html = renderHtml({ findings, fresh, resolved, state, repos: infos, sites, uptime, mail: mail.mail, now, durationMs: 0, notice: 'Sample report. Every company and domain here is invented.' })
     .replaceAll(home, '/Users/you'); // finding keys hold full paths
   const out = path.join(ROOT, 'docs', 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });

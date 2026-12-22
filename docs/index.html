@@ -4,237 +4,258 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boma · 2026-12-22</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310201d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%237fb69d' stroke-width='5' stroke-dasharray='2.2 2.5'/%3E%3C/svg%3E">
 <style>
-  :root { --bg:#f6f5f2; --panel:#fff; --ink:#1d1d1b; --muted:#6c6a64; --line:#e4e1da;
-          --red:#c8372d; --amber:#c47f12; --info:#5b6b80; --ok:#2f7d4f; --code:#f0eee8; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#141413; --panel:#1d1d1b; --ink:#ecebe6; --muted:#9a988f; --line:#2e2d2a;
-            --red:#ef6a5e; --amber:#e8a84a; --info:#8fa1b8; --ok:#5fbf86; --code:#26251f; }
+  :root { color-scheme: light dark;
+    --bg:#eef2f0; --panel:#fff; --ink:#14211e; --soft:#53645f; --line:#d5deda; --well:#f3f6f5;
+    --red:#b3261e; --amber:#8a5700; --info:#3c5f7d; --ok:#1c6b49;
+    --night:#10201d; --night-ink:#f2f6f4; --night-soft:#a9bdb6; --night-line:#2b423c;
+    --post:#7fb69d; --ember:#ff7a59; --sun:#f3b73e; --sky:#9cc3e0; }
+  @media (prefers-color-scheme: dark) { :root {
+    --bg:#0b1614; --panel:#13221f; --ink:#e9f0ed; --soft:#9fb2ab; --line:#263a35; --well:#0f1c19;
+    --red:#ff8a75; --amber:#f3b73e; --info:#9cc3e0; --ok:#7fcfa8; --night:#13241f; } }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 "Avenir Next", Avenir, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+  main { max-width:1080px; margin:0 auto; padding:24px 24px 72px; }
+  a { color:inherit; text-underline-offset:3px; }
+  code, pre { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.84em; }
+  code { overflow-wrap:anywhere; }
+  .soft { color:var(--soft); } .small { font-size:14px; }
+  :focus-visible { outline:3px solid var(--sun); outline-offset:2px; }
+
+  .hero { background:var(--night); color:var(--night-ink); border-radius:20px; padding:32px 36px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:16px 40px; align-items:center; }
+  .hero.plain { grid-template-columns:1fr; }
+  .brand { font-weight:600; margin:0 0 28px; color:var(--night-soft); font-size:15px; }
+  .brand b { color:var(--night-ink); font-size:18px; margin-right:10px; }
+  h1 { font-size:clamp(34px, 5.2vw, 54px); line-height:1.04; letter-spacing:-.025em; font-weight:700; margin:0 0 14px; text-wrap:balance; }
+  .hero .lead { font-size:18px; color:var(--night-soft); margin:0; max-width:38ch; }
+  .notice { margin:0 0 14px; font-size:14px; color:var(--soft); }
+  .fence { margin:0; text-align:center; }
+  .fence svg { width:100%; height:auto; display:block; }
+  .fence line { stroke:var(--post); stroke-width:3.2; stroke-linecap:round; }
+  .fence line.none { stroke:var(--night-line); }
+  .fence line.down { stroke:var(--ember); stroke-width:5; }
+  .fence text { fill:var(--night-ink); font-weight:700; font-size:32px; letter-spacing:-.02em; }
+  .fence text.sub { fill:var(--night-soft); font-weight:500; font-size:12.5px; letter-spacing:0; }
+  .fence figcaption { font-size:13px; line-height:1.45; color:var(--night-soft); margin-top:10px; }
+
+  h2 { font-size:22px; letter-spacing:-.015em; margin:48px 0 14px; }
+  h3 { font-size:16px; margin:28px 0 8px; display:flex; align-items:center; gap:10px; }
+  .mark { width:11px; height:11px; flex:none; background:var(--info); border-radius:50%; }
+  .mark.red { background:var(--red); border-radius:2px; transform:rotate(45deg); } .mark.amber { background:var(--amber); border-radius:2px; }
+  h3 .n { color:var(--soft); font-weight:500; }
+
+  .tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .tools button, .tools select, .copy { font:inherit; font-size:15px; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 14px; min-height:42px; cursor:pointer; }
+  .tools button:hover, .tools select:hover, .copy:hover { border-color:var(--ink); }
+  .tools button[aria-pressed=true] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .tools button b { margin-right:4px; }
+  .tools .end { margin-left:auto; }
+
+  .list, .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .item + .item { border-top:1px solid var(--line); }
+  .item summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:minmax(0,1fr) auto 14px; gap:4px 16px; align-items:center; padding:14px 18px; }
+  .item summary::-webkit-details-marker { display:none; }
+  .item summary:hover { background:var(--well); }
+  .item summary::after { content:""; width:8px; height:8px; border:solid var(--soft); border-width:0 2px 2px 0; transform:rotate(45deg) translate(-2px,-2px); }
+  .item[open] summary::after { transform:rotate(225deg) translate(-2px,-2px); }
+  .item .title { font-weight:600; overflow-wrap:anywhere; }
+  .item .who { color:var(--soft); font-size:14px; white-space:nowrap; }
+  .new { font-size:13px; font-weight:600; color:var(--red); margin-left:8px; white-space:nowrap; }
+  .body { padding:0 18px 18px; max-width:78ch; }
+  .body p { margin:0 0 8px; } .body ul { margin:4px 0 10px; padding-left:20px; }
+  .fix { margin-top:12px; background:var(--well); border:1px solid var(--line); border-radius:10px; padding:12px 14px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; align-items:start; }
+  .fix strong { font-size:14px; } .fix pre { grid-column:1; margin:0; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; }
+  .copy { grid-column:2; grid-row:1 / span 2; font-size:14px; min-height:36px; padding:5px 12px; }
+  .body .more { margin:14px 0 0; font-size:13.5px; color:var(--soft); }
+  .none-left, .clear { padding:20px; color:var(--soft); margin:12px 0 0; }
+
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:15px; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:12px 18px; vertical-align:top; }
+  tr + tr td, tbody tr:first-child td { border-top:1px solid var(--line); }
+  th { font-size:14px; font-weight:500; color:var(--soft); }
+  td.ok { color:var(--ok); } td.red { color:var(--red); font-weight:700; } td.amber { color:var(--amber); font-weight:700; }
+  td .soft { font-size:14px; } td a { font-weight:600; }
+  td.muted { color:var(--soft); }
+  .strip { display:flex; gap:2px; margin-top:8px; width:220px; max-width:100%; }
+  .strip i { flex:1; height:14px; border-radius:1px; background:var(--line); }
+  .strip i.up { background:var(--ok); opacity:.7; } .strip i.down { background:var(--red); }
+  .tag { font-size:13px; font-weight:600; color:var(--soft); margin-left:6px; white-space:nowrap; } .tag.red { color:var(--red); } .tag.amber { color:var(--amber); }
+  footer { margin-top:48px; color:var(--soft); font-size:14px; max-width:78ch; }
+
+  @media (max-width:760px) {
+    main { padding:12px 12px 48px; }
+    .hero { grid-template-columns:1fr; padding:24px 20px; border-radius:16px; } .fence { max-width:290px; margin:12px auto 0; }
+    .item summary { grid-template-columns:minmax(0,1fr) 14px; } .item .who { grid-row:2; grid-column:1; white-space:normal; }
+    .tools .end { margin-left:0; }
+    .sites thead { position:absolute; clip-path:inset(50%); } .sites tr { display:grid; grid-template-columns:repeat(3, 1fr); padding:14px 16px; gap:12px; } .sites tr + tr { border-top:1px solid var(--line); }
+    .sites td { padding:0; border:0 !important; } .sites td:first-child { grid-column:1 / -1; } .strip { width:100%; }
+    .sites td[data-label]::before { content:attr(data-label); display:block; font-size:13px; font-weight:500; color:var(--soft); }
   }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-  main { max-width: 980px; margin: 0 auto; padding: 40px 24px 80px; }
-  .top { display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-  h1 { font-size: 28px; letter-spacing:-.02em; margin:0; }
-  h1 small { font-weight:400; color:var(--muted); font-size:15px; margin-left:8px; }
-  .chips { display:flex; gap:8px; margin:20px 0 8px; flex-wrap:wrap; }
-  .chip { background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-weight:600; }
-  .chip.red { color:var(--red); } .chip.amber { color:var(--amber); } .chip.info { color:var(--info); }
-  button.chip { font:inherit; font-weight:600; cursor:pointer; } button.chip:hover, button.chip[aria-pressed=true] { border-color:currentColor; }
-  button.chip:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
-  .chip .n { font-variant-numeric: tabular-nums; margin-right:4px; }
-  h2 { font-size:18px; margin:40px 0 12px; display:flex; align-items:center; gap:10px; }
-  h2 .count { color:var(--muted); font-weight:400; }
-  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; flex:none; background:var(--info); }
-  .dot.red, .card.red .dot { background:var(--red); } .dot.amber, .card.amber .dot { background:var(--amber); }
-  .card { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--info); border-radius:10px; padding:16px 18px; margin:10px 0; }
-  .card.red { border-left-color:var(--red); } .card.amber { border-left-color:var(--amber); }
-  .card header { display:flex; align-items:flex-start; gap:10px; }
-  .card header .dot { margin-top:7px; }
-  .card h3 { overflow-wrap:anywhere; }
-  .card h3 { font-size:15.5px; margin:0; flex:1; }
-  .meta { color:var(--muted); font-size:12.5px; margin:4px 0 8px 20px; }
-  .meta .key { font-size:11px; background:none; padding:0; opacity:.7; }
-  .detail { margin-left:20px; } .detail p { margin:6px 0; } .detail ul { margin:6px 0; padding-left:18px; }
-  details { margin:8px 0 0 20px; } summary { cursor:pointer; color:var(--muted); font-size:13px; }
-  pre { background:var(--code); border-radius:8px; padding:10px 12px; overflow-x:auto; font-size:12.5px; white-space:pre-wrap; word-break:break-all; margin:6px 0 0; }
-  code { font:12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background:var(--code); padding:1px 5px; border-radius:4px; }
-  .badge { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; border:1px solid var(--line); border-radius:6px; padding:1px 6px; color:var(--muted); white-space:nowrap; }
-  .badge.new { color:var(--panel); background:var(--ink); border-color:var(--ink); }
-  .badge.red { color:var(--red); border-color:var(--red); } .badge.amber { color:var(--amber); border-color:var(--amber); }
-  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:13.5px; }
-  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
-  tr:last-child td { border-bottom:0; }
-  td.ok { color:var(--ok); font-weight:600; } td.red { color:var(--red); font-weight:600; } td.amber { color:var(--amber); font-weight:600; }
-  .muted { color:var(--muted); font-size:12.5px; }
-  .strip { display:flex; gap:1px; margin-top:6px; max-width:240px; }
-  .strip i { flex:1; height:10px; border-radius:2px; background:var(--line); }
-  .strip i.up { background:var(--ok); opacity:.75; } .strip i.down { background:var(--red); }
-  td.muted { font-size:12px; }
-  .clear { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 20px; margin-top:24px; }
-  .resolved li { color:var(--muted); }
-  footer { margin-top:48px; color:var(--muted); font-size:12.5px; }
-  a { color:inherit; }
-  @media (max-width: 760px) { table { display:block; overflow-x:auto; } main { padding:24px 16px 56px; } }
+  @media (prefers-reduced-motion:no-preference) {
+    .ring { animation:raise .7s ease-out both; transform-origin:150px 150px; } @keyframes raise { from { opacity:0; transform:scale(.94); } }
+  }
+  @page { size:A4; margin:16mm; }
+  @media print {
+    :root { --bg:#fff; --panel:#fff; --ink:#000; --soft:#444; --line:#bbb; --well:#f5f5f5; --red:#b3261e; --amber:#8a5700; --info:#3c5f7d; --ok:#1c6b49; }
+    body { font-size:9.5pt; } main { padding:0; max-width:none; } .body { max-width:none; }
+    .hero { grid-template-columns:minmax(0,1fr) 190px; padding:20px 24px; } h1 { font-size:26pt; } .hero .lead { font-size:11pt; } .ring { animation:none; opacity:1; }
+    .scroll { overflow:visible; } table { font-size:8.5pt; } th, td .soft { font-size:8pt; } .strip { width:150px; } .item summary::after { display:none; } .tools, .copy { display:none; }
+    .hero, .mark, .strip i { print-color-adjust:exact; -webkit-print-color-adjust:exact; } .item, tr { break-inside:avoid; } h2, h3 { break-after:avoid; } th, td { padding:6px 8px; }
+  }
 </style>
 </head>
 <body><main>
-  <p class="chip" style="display:inline-block;margin:0 0 20px">Sample report. Every company and domain here is invented.</p>
-  <div class="top">
-    <h1>Boma <small>Tuesday, 22 December 2026 at 04:22</small></h1>
-    <span class="muted">3 repos · 4 sites</span>
-  </div>
-  <div class="chips">
-    <button type="button" class="chip red" data-filter="red" aria-pressed="false"><span class="n">3</span>red</button>
-    <button type="button" class="chip amber" data-filter="amber" aria-pressed="false"><span class="n">7</span>amber</button>
-    <button type="button" class="chip info" data-filter="info" aria-pressed="false"><span class="n">1</span>info</button>
-    <span class="chip"><span class="n">1</span>new since last run</span>
-    
-  </div>
-  <section data-sev="red"><h2><span class="dot red"></span>Needs you now <span class="count">3</span></h2>
-        
-  <article class="card red">
-    <header>
-      <span class="dot" aria-hidden="true"></span>
-      <h3>.env (environment file) is committed in ~/code/quotes-tool</h3>
-      
-      
-    </header>
-    <div class="meta">exposure · open since 2026-12-21 · <code class="key">repo:secret-tracked:/Users/you/code/quotes-tool/.env</code></div>
-    <div class="detail"><p>~/code/quotes-tool/.env is tracked by git (API keys, passwords and tokens). Anyone with access to this repo can read it, including its history.</p></div>
-    <details open><summary>Fix</summary><pre>git -C ~/code/quotes-tool rm --cached .env &amp;&amp; echo /.env &gt;&gt; ~/code/quotes-tool/.gitignore
-Then rotate every credential in it: removing the file doesn&#39;t remove it from history.</pre></details>
-  </article>
-  <article class="card red">
-    <header>
-      <span class="dot" aria-hidden="true"></span>
-      <h3>clinic.example certificate expires in 5 days</h3>
-      
-      
-    </header>
-    <div class="meta">site · Lakeside Clinic · open since 2026-12-21 · <code class="key">site:tls-expiry:clinic.example</code></div>
-    <div class="detail"><p>Issued by Let&#39;s Encrypt, valid to 2026-12-27. Auto-renewal should have run by now.</p></div>
-    <details open><summary>Fix</summary><pre>Check auto-renewal at the host (cPanel AutoSSL, Certbot, Cloudflare, Vercel).</pre></details>
-  </article>
-  <article class="card red">
-    <header>
-      <span class="dot" aria-hidden="true"></span>
-      <h3>Summit Safaris is down</h3>
-      <span class="badge new">new</span>
-      
-    </header>
-    <div class="meta">site · Summit Safaris · open since 2026-12-22 · <code class="key">site:down:https://safaris.example/</code></div>
-    <div class="detail"><p>https://safaris.example/ answered HTTP 503 twice in a row.</p></div>
-    <details open><summary>Fix</summary><pre>curl -sSI https://safaris.example/</pre></details>
-  </article></section><section data-sev="amber"><h2><span class="dot amber"></span>Deal with this week <span class="count">7</span></h2>
-        
-  <article class="card amber">
-    <header>
-      <span class="dot" aria-hidden="true"></span>
-      <h3>~/code/quotes-tool isn&#39;t backed up anywhere</h3>
-      
-      
-    </header>
-    <div class="meta">backup · open since 2026-12-21 · <code class="key">repo:no-remote:/Users/you/code/quotes-tool</code></div>
-    <div class="detail"><p>1 commit and no remote. If this disk dies, so does the work. Last commit 40d ago.</p></div>
-    <details open><summary>Fix</summary><pre>gh repo create studio/quotes-tool --private --source ~/code/quotes-tool --push</pre></details>
-  </article>
-  <article class="card amber">
-    <header>
-      <span class="dot" aria-hidden="true"></span>
-      <h3>1 commit in ~/code/clinic-portal exists only on this Mac</h3>
-      
-      
-    </header>
-    <div class="meta">backup · open since 2026-12-21 · <code class="key">repo:unpushed:/Users/you/code/clinic-portal</code></div>
-    <div class="detail"><p>Not on any remote branch:</p><ul><li>main: 1 commit, oldest 21d ago</li></ul></div>
-    <details open><summary>Fix</summary><pre>git -C ~/code/clinic-portal push -u origin main</pre></details>
-  </article>
-  <article class="card amber">
-    <header>
-      <span class="dot" aria-hidden="true"></span>
-      <h3>A record for safaris.example changed</h3>
-      
-      
-    </header>
-    <div class="meta">dns · open since 2026-12-21 · <code class="key">dns:change:safaris.example:A:1797740548914</code></div>
-    <div class="detail"><p>Was: 192.0.2.10<br>Now: 198.51.100.24<br>Seen 2026-12-20 04:22 UTC.</p></div>
-    <details open><summary>Fix</summary><pre>If you or the client made this change, nothing to do: this clears itself after 7 days. If nobody did, log in to the registrar and DNS host now, and change those passwords.</pre></details>
-  </article>
-  <article class="card amber">
-    <header>
-      <span class="dot" aria-hidden="true"></span>
-      <h3>safaris.example expires in 26 days</h3>
-      
-      
-    </header>
-    <div class="meta">domain · Summit Safaris · open since 2026-12-21 · <code class="key">site:domain-expiry:safaris.example</code></div>
-    <div class="detail"><p>Registry expiry date: 2027-01-17. When a domain lapses, the site and its email go down together.</p></div>
-    <details open><summary>Fix</summary><pre>Renew at the registrar, and turn on auto-renew.</pre></details>
-  </article>
-  <article class="card amber">
-    <header>
-      <span class="dot" aria-hidden="true"></span>
-      <h3>clinic.example has no DMARC policy</h3>
-      
-      
-    </header>
-    <div class="meta">email · open since 2026-12-21 · <code class="key">mail:dmarc:clinic.example</code></div>
-    <div class="detail"><p>Anyone can send email that claims to be from @clinic.example, and your staff and clients&#39; mail servers will accept it. DMARC tells receivers to reject mail that fails SPF/DKIM, and sends you reports of who is sending as you.</p></div>
-    <details open><summary>Fix</summary><pre>Add a TXT record at _dmarc.clinic.example: v=DMARC1; p=none; rua=mailto:dmarc@clinic.example
-Watch the reports for 2–4 weeks, then move to p=quarantine and p=reject.</pre></details>
-  </article>
-  <article class="card amber">
-    <header>
-      <span class="dot" aria-hidden="true"></span>
-      <h3>Lakeside Clinic doesn&#39;t send HSTS</h3>
-      
-      
-    </header>
-    <div class="meta">hardening · Lakeside Clinic · open since 2026-12-21 · <code class="key">hdr:hsts:https://clinic.example</code></div>
-    <div class="detail"><p>Without Strict-Transport-Security, a visitor on hostile Wi-Fi can be served a fake http:// version of the site before the redirect to https.</p></div>
-    <details open><summary>Fix</summary><pre>Add the header (Cloudflare: SSL/TLS → Edge Certificates → HSTS; Apache/LiteSpeed .htaccess: Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;).</pre></details>
-  </article>
-  <article class="card amber">
-    <header>
-      <span class="dot" aria-hidden="true"></span>
-      <h3>Lakeside Clinic runs PHP 7.4, which no longer gets security fixes</h3>
-      
-      
-    </header>
-    <div class="meta">hardening · Lakeside Clinic · open since 2026-12-21 · <code class="key">hdr:php:https://clinic.example</code></div>
-    <div class="detail"><p>The X-Powered-By header says PHP/7.4.33. Ask the host to move it to PHP 8.3 or later.</p></div>
-    <details open><summary>Fix</summary><pre>Hide it with expose_php = Off in php.ini (or cPanel → MultiPHP INI Editor), and upgrade PHP in cPanel → MultiPHP Manager.</pre></details>
-  </article></section><section data-sev="info"><h2><span class="dot info"></span>Worth knowing <span class="count">1</span></h2>
-        
-  <article class="card info">
-    <header>
-      <span class="dot" aria-hidden="true"></span>
-      <h3>Lakeside Clinic is missing 3 security headers</h3>
-      
-      
-    </header>
-    <div class="meta">hardening · Lakeside Clinic · open since 2026-12-21 · <code class="key">hdr:missing:https://clinic.example</code></div>
-    <div class="detail"><ul><li>X-Frame-Options (or CSP frame-ancestors): stops the site being framed for clickjacking</li><li>Content-Security-Policy: limits what scripts can run if something is injected</li><li>Referrer-Policy</li></ul></div>
-    <details open><summary>Fix</summary><pre>Set them at the edge (Cloudflare Transform Rules / vercel.json headers / .htaccess).</pre></details>
-  </article></section>
+  <p class="notice">Sample report. Every company and domain here is invented.</p>
+  <header class="hero">
+    <div><p class="brand"><b>Boma</b>22 December 2026 at 05:37</p>
+      <h1>3 things need you now</h1><p class="lead">1 of 4 sites is down. 7 other things can wait until later this week.</p></div>
+    <figure class="fence"><svg viewBox="0 0 300 300" role="img" aria-label="Uptime over 30 days. Summit Safaris 99.48%, Lakeside Clinic 99.83%, Harbour Bakery 100%, Studio 100%."><g class="ring" style="animation-delay:0ms"><title>Summit Safaris: 99.48% up over 30 days</title><line class="up" x1="120.9" y1="277.7" x2="118.0" y2="290.4"/><line class="up" x1="108.4" y1="274.2" x2="104.3" y2="286.6"/><line class="up" x1="96.4" y1="269.5" x2="91.0" y2="281.4"/><line class="up" x1="84.8" y1="263.6" x2="78.4" y2="274.9"/><line class="up" x1="73.9" y1="256.6" x2="66.4" y2="267.2"/><line class="up" x1="63.8" y1="248.6" x2="55.2" y2="258.4"/><line class="up" x1="54.5" y1="239.6" x2="45.0" y2="248.5"/><line class="up" x1="46.1" y1="229.7" x2="35.8" y2="237.7"/><line class="up" x1="38.7" y1="219.1" x2="27.7" y2="226.0"/><line class="up" x1="32.4" y1="207.8" x2="20.8" y2="213.5"/><line class="up" x1="27.3" y1="195.9" x2="15.1" y2="200.4"/><line class="up" x1="23.4" y1="183.5" x2="10.8" y2="186.9"/><line class="up" x1="20.7" y1="170.9" x2="7.8" y2="172.9"/><line class="up" x1="19.2" y1="158.0" x2="6.3" y2="158.8"/><line class="up" x1="19.1" y1="145.0" x2="6.1" y2="144.6"/><line class="up" x1="20.2" y1="132.1" x2="7.3" y2="130.4"/><line class="up" x1="22.6" y1="119.4" x2="10.0" y2="116.4"/><line class="up" x1="26.3" y1="107.0" x2="14.0" y2="102.7"/><line class="up" x1="31.1" y1="95.0" x2="19.3" y2="89.5"/><line class="up" x1="37.1" y1="83.5" x2="25.9" y2="76.9"/><line class="up" x1="44.2" y1="72.7" x2="33.7" y2="65.0"/><line class="up" x1="52.4" y1="62.6" x2="42.7" y2="54.0"/><line class="up" x1="61.5" y1="53.4" x2="52.7" y2="43.8"/><line class="up" x1="71.5" y1="45.1" x2="63.7" y2="34.7"/><line class="up" x1="82.2" y1="37.9" x2="75.5" y2="26.8"/><line class="up" x1="93.6" y1="31.8" x2="88.0" y2="20.0"/><line class="up" x1="105.6" y1="26.8" x2="101.1" y2="14.5"/><line class="up" x1="117.9" y1="23.0" x2="114.8" y2="10.4"/><line class="up" x1="130.6" y1="20.4" x2="128.7" y2="7.6"/><line class="up" x1="143.5" y1="19.2" x2="142.9" y2="6.2"/><line class="up" x1="156.5" y1="19.2" x2="157.1" y2="6.2"/><line class="up" x1="169.4" y1="20.4" x2="171.3" y2="7.6"/><line class="up" x1="182.1" y1="23.0" x2="185.2" y2="10.4"/><line class="up" x1="194.4" y1="26.8" x2="198.9" y2="14.5"/><line class="up" x1="206.4" y1="31.8" x2="212.0" y2="20.0"/><line class="up" x1="217.8" y1="37.9" x2="224.5" y2="26.8"/><line class="up" x1="228.5" y1="45.1" x2="236.3" y2="34.7"/><line class="up" x1="238.5" y1="53.4" x2="247.3" y2="43.8"/><line class="up" x1="247.6" y1="62.6" x2="257.3" y2="54.0"/><line class="up" x1="255.8" y1="72.7" x2="266.3" y2="65.0"/><line class="up" x1="262.9" y1="83.5" x2="274.1" y2="76.9"/><line class="down" x1="268.9" y1="95.0" x2="280.7" y2="89.5"/><line class="down" x1="273.7" y1="107.0" x2="286.0" y2="102.7"/><line class="up" x1="277.4" y1="119.4" x2="290.0" y2="116.4"/><line class="up" x1="279.8" y1="132.1" x2="292.7" y2="130.4"/><line class="up" x1="280.9" y1="145.0" x2="293.9" y2="144.6"/><line class="up" x1="280.8" y1="158.0" x2="293.7" y2="158.8"/><line class="up" x1="279.3" y1="170.9" x2="292.2" y2="172.9"/><line class="up" x1="276.6" y1="183.5" x2="289.2" y2="186.9"/><line class="up" x1="272.7" y1="195.9" x2="284.9" y2="200.4"/><line class="up" x1="267.6" y1="207.8" x2="279.2" y2="213.5"/><line class="up" x1="261.3" y1="219.1" x2="272.3" y2="226.0"/><line class="up" x1="253.9" y1="229.7" x2="264.2" y2="237.7"/><line class="up" x1="245.5" y1="239.6" x2="255.0" y2="248.5"/><line class="up" x1="236.2" y1="248.6" x2="244.8" y2="258.4"/><line class="up" x1="226.1" y1="256.6" x2="233.6" y2="267.2"/><line class="up" x1="215.2" y1="263.6" x2="221.6" y2="274.9"/><line class="up" x1="203.6" y1="269.5" x2="209.0" y2="281.4"/><line class="up" x1="191.6" y1="274.2" x2="195.7" y2="286.6"/><line class="down" x1="179.1" y1="277.7" x2="182.0" y2="290.4"/></g><g class="ring" style="animation-delay:90ms"><title>Lakeside Clinic: 99.83% up over 30 days</title><line class="up" x1="125.1" y1="259.2" x2="122.2" y2="271.9"/><line class="up" x1="114.5" y1="256.2" x2="110.3" y2="268.5"/><line class="up" x1="104.1" y1="252.2" x2="98.8" y2="264.0"/><line class="up" x1="94.3" y1="247.2" x2="87.8" y2="258.4"/><line class="up" x1="85.0" y1="241.2" x2="77.4" y2="251.8"/><line class="up" x1="76.3" y1="234.3" x2="67.7" y2="244.1"/><line class="up" x1="68.3" y1="226.6" x2="58.8" y2="235.5"/><line class="up" x1="61.1" y1="218.2" x2="50.8" y2="226.1"/><line class="up" x1="54.8" y1="209.1" x2="43.8" y2="215.9"/><line class="up" x1="49.5" y1="199.4" x2="37.8" y2="205.1"/><line class="up" x1="45.1" y1="189.2" x2="32.9" y2="193.8"/><line class="up" x1="41.7" y1="178.7" x2="29.2" y2="182.0"/><line class="up" x1="39.4" y1="167.8" x2="26.6" y2="169.9"/><line class="up" x1="38.2" y1="156.8" x2="25.2" y2="157.6"/><line class="up" x1="38.1" y1="145.8" x2="25.1" y2="145.3"/><line class="up" x1="39.0" y1="134.7" x2="26.2" y2="133.0"/><line class="up" x1="41.1" y1="123.9" x2="28.5" y2="120.8"/><line class="up" x1="44.2" y1="113.2" x2="31.9" y2="109.0"/><line class="up" x1="48.4" y1="103.0" x2="36.6" y2="97.5"/><line class="up" x1="53.5" y1="93.2" x2="42.3" y2="86.6"/><line class="up" x1="59.6" y1="83.9" x2="49.1" y2="76.2"/><line class="up" x1="66.6" y1="75.3" x2="56.9" y2="66.6"/><line class="up" x1="74.3" y1="67.4" x2="65.6" y2="57.8"/><line class="up" x1="82.9" y1="60.4" x2="75.1" y2="50.0"/><line class="up" x1="92.0" y1="54.2" x2="85.3" y2="43.0"/><line class="up" x1="101.8" y1="48.9" x2="96.2" y2="37.2"/><line class="up" x1="112.0" y1="44.6" x2="107.6" y2="32.4"/><line class="up" x1="122.6" y1="41.4" x2="119.4" y2="28.8"/><line class="up" x1="133.4" y1="39.2" x2="131.5" y2="26.4"/><line class="up" x1="144.5" y1="38.1" x2="143.8" y2="25.2"/><line class="up" x1="155.5" y1="38.1" x2="156.2" y2="25.2"/><line class="up" x1="166.6" y1="39.2" x2="168.5" y2="26.4"/><line class="up" x1="177.4" y1="41.4" x2="180.6" y2="28.8"/><line class="up" x1="188.0" y1="44.6" x2="192.4" y2="32.4"/><line class="up" x1="198.2" y1="48.9" x2="203.8" y2="37.2"/><line class="up" x1="208.0" y1="54.2" x2="214.7" y2="43.0"/><line class="up" x1="217.1" y1="60.4" x2="224.9" y2="50.0"/><line class="up" x1="225.7" y1="67.4" x2="234.4" y2="57.8"/><line class="up" x1="233.4" y1="75.3" x2="243.1" y2="66.6"/><line class="up" x1="240.4" y1="83.9" x2="250.9" y2="76.2"/><line class="up" x1="246.5" y1="93.2" x2="257.7" y2="86.6"/><line class="up" x1="251.6" y1="103.0" x2="263.4" y2="97.5"/><line class="up" x1="255.8" y1="113.2" x2="268.1" y2="109.0"/><line class="up" x1="258.9" y1="123.9" x2="271.5" y2="120.8"/><line class="up" x1="261.0" y1="134.7" x2="273.8" y2="133.0"/><line class="up" x1="261.9" y1="145.8" x2="274.9" y2="145.3"/><line class="up" x1="261.8" y1="156.8" x2="274.8" y2="157.6"/><line class="up" x1="260.6" y1="167.8" x2="273.4" y2="169.9"/><line class="up" x1="258.3" y1="178.7" x2="270.8" y2="182.0"/><line class="up" x1="254.9" y1="189.2" x2="267.1" y2="193.8"/><line class="up" x1="250.5" y1="199.4" x2="262.2" y2="205.1"/><line class="down" x1="245.2" y1="209.1" x2="256.2" y2="215.9"/><line class="up" x1="238.9" y1="218.2" x2="249.2" y2="226.1"/><line class="up" x1="231.7" y1="226.6" x2="241.2" y2="235.5"/><line class="up" x1="223.7" y1="234.3" x2="232.3" y2="244.1"/><line class="up" x1="215.0" y1="241.2" x2="222.6" y2="251.8"/><line class="up" x1="205.7" y1="247.2" x2="212.2" y2="258.4"/><line class="up" x1="195.9" y1="252.2" x2="201.2" y2="264.0"/><line class="up" x1="185.5" y1="256.2" x2="189.7" y2="268.5"/><line class="up" x1="174.9" y1="259.2" x2="177.8" y2="271.9"/></g><g class="ring" style="animation-delay:180ms"><title>Harbour Bakery: 100% up over 30 days</title><line class="up" x1="129.3" y1="240.7" x2="126.5" y2="253.4"/><line class="up" x1="120.5" y1="238.2" x2="116.4" y2="250.5"/><line class="up" x1="111.9" y1="234.8" x2="106.6" y2="246.7"/><line class="up" x1="103.7" y1="230.7" x2="97.3" y2="242.0"/><line class="up" x1="96.0" y1="225.7" x2="88.4" y2="236.3"/><line class="up" x1="88.8" y1="220.0" x2="80.2" y2="229.8"/><line class="up" x1="82.2" y1="213.6" x2="72.7" y2="222.5"/><line class="up" x1="76.2" y1="206.6" x2="65.9" y2="214.5"/><line class="up" x1="71.0" y1="199.1" x2="59.9" y2="205.9"/><line class="up" x1="66.5" y1="191.0" x2="54.9" y2="196.7"/><line class="up" x1="62.9" y1="182.6" x2="50.7" y2="187.1"/><line class="up" x1="60.1" y1="173.8" x2="47.5" y2="177.1"/><line class="up" x1="58.2" y1="164.8" x2="45.4" y2="166.9"/><line class="up" x1="57.2" y1="155.7" x2="44.2" y2="156.5"/><line class="up" x1="57.1" y1="146.5" x2="44.1" y2="146.0"/><line class="up" x1="57.9" y1="137.3" x2="45.0" y2="135.6"/><line class="up" x1="59.6" y1="128.3" x2="46.9" y2="125.3"/><line class="up" x1="62.2" y1="119.5" x2="49.9" y2="115.2"/><line class="up" x1="65.6" y1="110.9" x2="53.8" y2="105.5"/><line class="up" x1="69.9" y1="102.8" x2="58.7" y2="96.2"/><line class="up" x1="74.9" y1="95.1" x2="64.4" y2="87.4"/><line class="up" x1="80.7" y1="88.0" x2="71.0" y2="79.3"/><line class="up" x1="87.2" y1="81.4" x2="78.4" y2="71.8"/><line class="up" x1="94.2" y1="75.6" x2="86.5" y2="65.2"/><line class="up" x1="101.9" y1="70.4" x2="95.1" y2="59.3"/><line class="up" x1="110.0" y1="66.1" x2="104.4" y2="54.3"/><line class="up" x1="118.4" y1="62.5" x2="114.0" y2="50.3"/><line class="up" x1="127.2" y1="59.8" x2="124.1" y2="47.2"/><line class="up" x1="136.3" y1="58.0" x2="134.3" y2="45.2"/><line class="up" x1="145.4" y1="57.1" x2="144.8" y2="44.1"/><line class="up" x1="154.6" y1="57.1" x2="155.2" y2="44.1"/><line class="up" x1="163.7" y1="58.0" x2="165.7" y2="45.2"/><line class="up" x1="172.8" y1="59.8" x2="175.9" y2="47.2"/><line class="up" x1="181.6" y1="62.5" x2="186.0" y2="50.3"/><line class="up" x1="190.0" y1="66.1" x2="195.6" y2="54.3"/><line class="up" x1="198.1" y1="70.4" x2="204.9" y2="59.3"/><line class="up" x1="205.8" y1="75.6" x2="213.5" y2="65.2"/><line class="up" x1="212.8" y1="81.4" x2="221.6" y2="71.8"/><line class="up" x1="219.3" y1="88.0" x2="229.0" y2="79.3"/><line class="up" x1="225.1" y1="95.1" x2="235.6" y2="87.4"/><line class="up" x1="230.1" y1="102.8" x2="241.3" y2="96.2"/><line class="up" x1="234.4" y1="110.9" x2="246.2" y2="105.5"/><line class="up" x1="237.8" y1="119.5" x2="250.1" y2="115.2"/><line class="up" x1="240.4" y1="128.3" x2="253.1" y2="125.3"/><line class="up" x1="242.1" y1="137.3" x2="255.0" y2="135.6"/><line class="up" x1="242.9" y1="146.5" x2="255.9" y2="146.0"/><line class="up" x1="242.8" y1="155.7" x2="255.8" y2="156.5"/><line class="up" x1="241.8" y1="164.8" x2="254.6" y2="166.9"/><line class="up" x1="239.9" y1="173.8" x2="252.5" y2="177.1"/><line class="up" x1="237.1" y1="182.6" x2="249.3" y2="187.1"/><line class="up" x1="233.5" y1="191.0" x2="245.1" y2="196.7"/><line class="up" x1="229.0" y1="199.1" x2="240.1" y2="205.9"/><line class="up" x1="223.8" y1="206.6" x2="234.1" y2="214.5"/><line class="up" x1="217.8" y1="213.6" x2="227.3" y2="222.5"/><line class="up" x1="211.2" y1="220.0" x2="219.8" y2="229.8"/><line class="up" x1="204.0" y1="225.7" x2="211.6" y2="236.3"/><line class="up" x1="196.3" y1="230.7" x2="202.7" y2="242.0"/><line class="up" x1="188.1" y1="234.8" x2="193.4" y2="246.7"/><line class="up" x1="179.5" y1="238.2" x2="183.6" y2="250.5"/><line class="up" x1="170.7" y1="240.7" x2="173.5" y2="253.4"/></g><g class="ring" style="animation-delay:270ms"><title>Studio: 100% up over 30 days</title><line class="up" x1="133.6" y1="222.2" x2="130.7" y2="234.8"/><line class="up" x1="126.5" y1="220.2" x2="122.4" y2="232.5"/><line class="up" x1="119.7" y1="217.5" x2="114.4" y2="229.4"/><line class="up" x1="113.2" y1="214.2" x2="106.7" y2="225.5"/><line class="up" x1="107.0" y1="210.2" x2="99.5" y2="220.8"/><line class="up" x1="101.3" y1="205.7" x2="92.7" y2="215.5"/><line class="up" x1="96.0" y1="200.6" x2="86.5" y2="209.5"/><line class="up" x1="91.3" y1="195.0" x2="81.0" y2="203.0"/><line class="up" x1="87.1" y1="189.0" x2="76.1" y2="195.9"/><line class="up" x1="83.6" y1="182.6" x2="71.9" y2="188.4"/><line class="up" x1="80.7" y1="175.9" x2="68.5" y2="180.5"/><line class="up" x1="78.5" y1="168.9" x2="65.9" y2="172.3"/><line class="up" x1="76.9" y1="161.8" x2="64.1" y2="163.9"/><line class="up" x1="76.1" y1="154.5" x2="63.2" y2="155.3"/><line class="up" x1="76.1" y1="147.2" x2="63.1" y2="146.7"/><line class="up" x1="76.7" y1="139.9" x2="63.8" y2="138.1"/><line class="up" x1="78.0" y1="132.7" x2="65.4" y2="129.7"/><line class="up" x1="80.1" y1="125.7" x2="67.8" y2="121.4"/><line class="up" x1="82.8" y1="118.9" x2="71.0" y2="113.5"/><line class="up" x1="86.2" y1="112.4" x2="75.0" y2="105.8"/><line class="up" x1="90.3" y1="106.3" x2="79.8" y2="98.7"/><line class="up" x1="94.9" y1="100.6" x2="85.2" y2="92.0"/><line class="up" x1="100.0" y1="95.4" x2="91.2" y2="85.9"/><line class="up" x1="105.6" y1="90.8" x2="97.8" y2="80.4"/><line class="up" x1="111.7" y1="86.7" x2="105.0" y2="75.6"/><line class="up" x1="118.1" y1="83.2" x2="112.5" y2="71.5"/><line class="up" x1="124.9" y1="80.4" x2="120.5" y2="68.2"/><line class="up" x1="131.9" y1="78.3" x2="128.7" y2="65.6"/><line class="up" x1="139.1" y1="76.8" x2="137.1" y2="64.0"/><line class="up" x1="146.3" y1="76.1" x2="145.7" y2="63.1"/><line class="up" x1="153.7" y1="76.1" x2="154.3" y2="63.1"/><line class="up" x1="160.9" y1="76.8" x2="162.9" y2="64.0"/><line class="up" x1="168.1" y1="78.3" x2="171.3" y2="65.6"/><line class="up" x1="175.1" y1="80.4" x2="179.5" y2="68.2"/><line class="up" x1="181.9" y1="83.2" x2="187.5" y2="71.5"/><line class="up" x1="188.3" y1="86.7" x2="195.0" y2="75.6"/><line class="up" x1="194.4" y1="90.8" x2="202.2" y2="80.4"/><line class="up" x1="200.0" y1="95.4" x2="208.8" y2="85.9"/><line class="up" x1="205.1" y1="100.6" x2="214.8" y2="92.0"/><line class="up" x1="209.7" y1="106.3" x2="220.2" y2="98.7"/><line class="up" x1="213.8" y1="112.4" x2="225.0" y2="105.8"/><line class="up" x1="217.2" y1="118.9" x2="229.0" y2="113.5"/><line class="up" x1="219.9" y1="125.7" x2="232.2" y2="121.4"/><line class="up" x1="222.0" y1="132.7" x2="234.6" y2="129.7"/><line class="up" x1="223.3" y1="139.9" x2="236.2" y2="138.1"/><line class="up" x1="223.9" y1="147.2" x2="236.9" y2="146.7"/><line class="up" x1="223.9" y1="154.5" x2="236.8" y2="155.3"/><line class="up" x1="223.1" y1="161.8" x2="235.9" y2="163.9"/><line class="up" x1="221.5" y1="168.9" x2="234.1" y2="172.3"/><line class="up" x1="219.3" y1="175.9" x2="231.5" y2="180.5"/><line class="up" x1="216.4" y1="182.6" x2="228.1" y2="188.4"/><line class="up" x1="212.9" y1="189.0" x2="223.9" y2="195.9"/><line class="up" x1="208.7" y1="195.0" x2="219.0" y2="203.0"/><line class="up" x1="204.0" y1="200.6" x2="213.5" y2="209.5"/><line class="up" x1="198.7" y1="205.7" x2="207.3" y2="215.5"/><line class="up" x1="193.0" y1="210.2" x2="200.5" y2="220.8"/><line class="up" x1="186.8" y1="214.2" x2="193.3" y2="225.5"/><line class="up" x1="180.3" y1="217.5" x2="185.6" y2="229.4"/><line class="up" x1="173.5" y1="220.2" x2="177.6" y2="232.5"/><line class="up" x1="166.4" y1="222.2" x2="169.3" y2="234.8"/></g>
+      <text x="150" y="156" text-anchor="middle">99.83%</text><text class="sub" x="150" y="174" text-anchor="middle">up, 30 days</text></svg>
+    <figcaption>One ring per site, one post per 12 hours. Orange posts are outages.</figcaption></figure>
+  </header>
+  <section class="findings"><h2>What needs attention</h2>
+    <div class="tools" hidden>
+      <button type="button" data-filter="all" aria-pressed="true"><b>11</b>All</button><button type="button" data-filter="red" aria-pressed="false"><b>3</b>Now</button><button type="button" data-filter="amber" aria-pressed="false"><b>7</b>This week</button><button type="button" data-filter="info" aria-pressed="false"><b>1</b>Worth knowing</button>
+      <select id="client" aria-label="Client"><option value="">Every client</option><option>Lakeside Clinic</option><option>Summit Safaris</option></select>
+      <button type="button" id="expand" class="end">Open all</button>
+    </div>
+    <div class="group"><h3><span class="mark red" aria-hidden="true"></span>Needs you now <span class="n">3</span></h3>
+    <div class="list">
+      <details class="item" data-sev="red" data-client="" open>
+        <summary><span class="title">.env (environment file) is committed in ~/code/quotes-tool</span><span class="who">Exposure</span></summary>
+        <div class="body">
+          <p>~/code/quotes-tool/.env is tracked by git (API keys, passwords and tokens). Anyone with access to this repo can read it, including its history.</p>
+          <div class="fix"><strong>What to do</strong><pre>git -C ~/code/quotes-tool rm --cached .env &amp;&amp; echo /.env &gt;&gt; ~/code/quotes-tool/.gitignore
+Then rotate every credential in it: removing the file doesn&#39;t remove it from history.</pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="more">Open since 2026-12-21. To hide this for 30 days: <code>boma snooze repo:secret-tracked:/Users/you/code/quotes-tool/.env 30</code></p>
+        </div>
+      </details>
+      <details class="item" data-sev="red" data-client="Lakeside Clinic">
+        <summary><span class="title">clinic.example certificate expires in 5 days</span><span class="who">Lakeside Clinic</span></summary>
+        <div class="body">
+          <p>Issued by Let&#39;s Encrypt, valid to 2026-12-27. Auto-renewal should have run by now.</p>
+          <div class="fix"><strong>What to do</strong><pre>Check auto-renewal at the host (cPanel AutoSSL, Certbot, Cloudflare, Vercel).</pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="more">Open since 2026-12-21. To hide this for 30 days: <code>boma snooze site:tls-expiry:clinic.example 30</code></p>
+        </div>
+      </details>
+      <details class="item" data-sev="red" data-client="Summit Safaris">
+        <summary><span class="title">Summit Safaris is down<span class="new">New</span></span><span class="who">Summit Safaris</span></summary>
+        <div class="body">
+          <p>https://safaris.example/ answered HTTP 503 twice in a row.</p>
+          <div class="fix"><strong>What to do</strong><pre>curl -sSI https://safaris.example/</pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="more">Open since 2026-12-22. To hide this for 30 days: <code>boma snooze site:down:https://safaris.example/ 30</code></p>
+        </div>
+      </details>
+    </div></div><div class="group"><h3><span class="mark amber" aria-hidden="true"></span>Deal with this week <span class="n">7</span></h3>
+    <div class="list">
+      <details class="item" data-sev="amber" data-client="">
+        <summary><span class="title">~/code/quotes-tool isn&#39;t backed up anywhere</span><span class="who">Backup</span></summary>
+        <div class="body">
+          <p>1 commit and no remote. If this disk dies, so does the work. Last commit 40d ago.</p>
+          <div class="fix"><strong>What to do</strong><pre>gh repo create studio/quotes-tool --private --source ~/code/quotes-tool --push</pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="more">Open since 2026-12-21. To hide this for 30 days: <code>boma snooze repo:no-remote:/Users/you/code/quotes-tool 30</code></p>
+        </div>
+      </details>
+      <details class="item" data-sev="amber" data-client="">
+        <summary><span class="title">1 commit in ~/code/clinic-portal exists only on this Mac</span><span class="who">Backup</span></summary>
+        <div class="body">
+          <p>Not on any remote branch:</p><ul><li>main: 1 commit, oldest 21d ago</li></ul>
+          <div class="fix"><strong>What to do</strong><pre>git -C ~/code/clinic-portal push -u origin main</pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="more">Open since 2026-12-21. To hide this for 30 days: <code>boma snooze repo:unpushed:/Users/you/code/clinic-portal 30</code></p>
+        </div>
+      </details>
+      <details class="item" data-sev="amber" data-client="">
+        <summary><span class="title">A record for safaris.example changed</span><span class="who">DNS</span></summary>
+        <div class="body">
+          <p>Was: 192.0.2.10<br>Now: 198.51.100.24<br>Seen 2026-12-20 05:37 UTC.</p>
+          <div class="fix"><strong>What to do</strong><pre>If you or the client made this change, nothing to do: this clears itself after 7 days. If nobody did, log in to the registrar and DNS host now, and change those passwords.</pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="more">Open since 2026-12-21. To hide this for 30 days: <code>boma snooze dns:change:safaris.example:A:1797745028572 30</code></p>
+        </div>
+      </details>
+      <details class="item" data-sev="amber" data-client="Summit Safaris">
+        <summary><span class="title">safaris.example expires in 26 days</span><span class="who">Summit Safaris</span></summary>
+        <div class="body">
+          <p>Registry expiry date: 2027-01-17. When a domain lapses, the site and its email go down together.</p>
+          <div class="fix"><strong>What to do</strong><pre>Renew at the registrar, and turn on auto-renew.</pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="more">Open since 2026-12-21. To hide this for 30 days: <code>boma snooze site:domain-expiry:safaris.example 30</code></p>
+        </div>
+      </details>
+      <details class="item" data-sev="amber" data-client="Lakeside Clinic">
+        <summary><span class="title">clinic.example has no DMARC policy</span><span class="who">Lakeside Clinic</span></summary>
+        <div class="body">
+          <p>Anyone can send email that claims to be from @clinic.example, and your staff and clients&#39; mail servers will accept it. DMARC tells receivers to reject mail that fails SPF/DKIM, and sends you reports of who is sending as you.</p>
+          <div class="fix"><strong>What to do</strong><pre>Add a TXT record at _dmarc.clinic.example: v=DMARC1; p=none; rua=mailto:dmarc@clinic.example
+Watch the reports for 2–4 weeks, then move to p=quarantine and p=reject.</pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="more">Open since 2026-12-21. To hide this for 30 days: <code>boma snooze mail:dmarc:clinic.example 30</code></p>
+        </div>
+      </details>
+      <details class="item" data-sev="amber" data-client="Lakeside Clinic">
+        <summary><span class="title">Lakeside Clinic doesn&#39;t send HSTS</span><span class="who">Lakeside Clinic</span></summary>
+        <div class="body">
+          <p>Without Strict-Transport-Security, a visitor on hostile Wi-Fi can be served a fake http:// version of the site before the redirect to https.</p>
+          <div class="fix"><strong>What to do</strong><pre>Add the header (Cloudflare: SSL/TLS → Edge Certificates → HSTS; Apache/LiteSpeed .htaccess: Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;).</pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="more">Open since 2026-12-21. To hide this for 30 days: <code>boma snooze hdr:hsts:https://clinic.example 30</code></p>
+        </div>
+      </details>
+      <details class="item" data-sev="amber" data-client="Lakeside Clinic">
+        <summary><span class="title">Lakeside Clinic runs PHP 7.4, which no longer gets security fixes</span><span class="who">Lakeside Clinic</span></summary>
+        <div class="body">
+          <p>The X-Powered-By header says PHP/7.4.33. Ask the host to move it to PHP 8.3 or later.</p>
+          <div class="fix"><strong>What to do</strong><pre>Hide it with expose_php = Off in php.ini (or cPanel → MultiPHP INI Editor), and upgrade PHP in cPanel → MultiPHP Manager.</pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="more">Open since 2026-12-21. To hide this for 30 days: <code>boma snooze hdr:php:https://clinic.example 30</code></p>
+        </div>
+      </details>
+    </div></div><div class="group"><h3><span class="mark info" aria-hidden="true"></span>Worth knowing <span class="n">1</span></h3>
+    <div class="list">
+      <details class="item" data-sev="info" data-client="Lakeside Clinic">
+        <summary><span class="title">Lakeside Clinic is missing 3 security headers</span><span class="who">Lakeside Clinic</span></summary>
+        <div class="body">
+          <ul><li>X-Frame-Options (or CSP frame-ancestors): stops the site being framed for clickjacking</li><li>Content-Security-Policy: limits what scripts can run if something is injected</li><li>Referrer-Policy</li></ul>
+          <div class="fix"><strong>What to do</strong><pre>Set them at the edge (Cloudflare Transform Rules / vercel.json headers / .htaccess).</pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="more">Open since 2026-12-21. To hide this for 30 days: <code>boma snooze hdr:missing:https://clinic.example 30</code></p>
+        </div>
+      </details>
+    </div></div>
+    <p class="none-left" hidden>Nothing matches this filter.</p></section>
   
-  <section><h2>Sites</h2><table><thead><tr><th>Site</th><th>HTTP</th><th>Time</th><th>24h</th><th>7d</th><th>30d</th><th>Cert</th><th>Domain</th></tr></thead><tbody><tr>
-      <td><a href="https://bakery.example/">Harbour Bakery</a><div class="muted">Harbour Bakery · Cloudflare</div>
-        <div class="strip" title="last 24 hours"><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i></div></td>
-      <td class="ok">200</td>
-      <td>0.64s</td>
-      <td class="ok" title="97 checks, 0 outage(s)">100%</td><td class="ok" title="673 checks, 0 outage(s)">100%</td><td class="ok" title="2881 checks, 0 outage(s)">100%</td>
-      <td class="ok">61d</td>
-      <td class="ok">212d</td>
+  <section><h2>Sites</h2><div class="panel scroll"><table class="sites"><thead><tr><th>Site, last 24 hours</th><th>Now</th><th>Response</th><th>24 hours</th><th>7 days</th><th>30 days</th><th>Certificate</th><th>Domain</th></tr></thead><tbody><tr>
+      <td><a href="https://bakery.example/">Harbour Bakery</a><div class="soft">bakery.example on Cloudflare</div>
+        <div class="strip" title="Last 24 hours"><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i></div></td>
+      <td class="ok" data-label="Now">Up</td>
+      <td data-label="Response">0.64s</td>
+      <td class="ok" data-label="24 hours" title="97 checks, 0 outages">100%</td><td class="ok" data-label="7 days" title="673 checks, 0 outages">100%</td><td class="ok" data-label="30 days" title="2881 checks, 0 outages">100%</td>
+      <td class="ok" data-label="Certificate">61 days</td>
+      <td class="ok" data-label="Domain">212 days</td>
     </tr><tr>
-      <td><a href="https://clinic.example/">Lakeside Clinic</a><div class="muted">Lakeside Clinic · LiteSpeed</div>
-        <div class="strip" title="last 24 hours"><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i></div></td>
-      <td class="ok">200</td>
-      <td>1.18s</td>
-      <td class="ok" title="97 checks, 0 outage(s)">100%</td><td class="amber" title="673 checks, 1 outage(s)">99.26%</td><td class="amber" title="2881 checks, 1 outage(s)">99.83%</td>
-      <td class="red">5d</td>
-      <td class="ok">144d</td>
+      <td><a href="https://clinic.example/">Lakeside Clinic</a><div class="soft">clinic.example on LiteSpeed</div>
+        <div class="strip" title="Last 24 hours"><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i></div></td>
+      <td class="ok" data-label="Now">Up</td>
+      <td data-label="Response">1.18s</td>
+      <td class="ok" data-label="24 hours" title="97 checks, 0 outages">100%</td><td class="amber" data-label="7 days" title="673 checks, 1 outage">99.26%</td><td class="amber" data-label="30 days" title="2881 checks, 1 outage">99.83%</td>
+      <td class="red" data-label="Certificate">5 days</td>
+      <td class="ok" data-label="Domain">144 days</td>
     </tr><tr>
-      <td><a href="https://safaris.example/">Summit Safaris</a><div class="muted">Summit Safaris · nginx</div>
-        <div class="strip" title="last 24 hours"><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="down"></i></div></td>
-      <td class="red">503</td>
-      <td>2.21s</td>
-      <td class="red" title="97 checks, 1 outage(s)">96.9%</td><td class="amber" title="673 checks, 1 outage(s)">99.55%</td><td class="amber" title="2881 checks, 2 outage(s)">99.48%</td>
-      <td class="ok">48d</td>
-      <td class="amber">26d</td>
+      <td><a href="https://safaris.example/">Summit Safaris</a><div class="soft">safaris.example on nginx</div>
+        <div class="strip" title="Last 24 hours"><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="down"></i></div></td>
+      <td class="red" data-label="Now">Down <span class="soft">503</span></td>
+      <td data-label="Response">2.21s</td>
+      <td class="red" data-label="24 hours" title="97 checks, 1 outage">96.9%</td><td class="amber" data-label="7 days" title="673 checks, 1 outage">99.55%</td><td class="amber" data-label="30 days" title="2881 checks, 2 outages">99.48%</td>
+      <td class="ok" data-label="Certificate">48 days</td>
+      <td class="amber" data-label="Domain">26 days</td>
     </tr><tr>
-      <td><a href="https://studio.example/">Studio</a><div class="muted">Own work · Vercel</div>
-        <div class="strip" title="last 24 hours"><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i></div></td>
-      <td class="ok">200</td>
-      <td>0.31s</td>
-      <td class="ok" title="97 checks, 0 outage(s)">100%</td><td class="ok" title="673 checks, 0 outage(s)">100%</td><td class="ok" title="2881 checks, 0 outage(s)">100%</td>
-      <td class="ok">74d</td>
-      <td class="ok">301d</td>
-    </tr></tbody></table></section>
+      <td><a href="https://studio.example/">Studio</a><div class="soft">studio.example on Vercel</div>
+        <div class="strip" title="Last 24 hours"><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i><i class="up"></i></div></td>
+      <td class="ok" data-label="Now">Up</td>
+      <td data-label="Response">0.31s</td>
+      <td class="ok" data-label="24 hours" title="97 checks, 0 outages">100%</td><td class="ok" data-label="7 days" title="673 checks, 0 outages">100%</td><td class="ok" data-label="30 days" title="2881 checks, 0 outages">100%</td>
+      <td class="ok" data-label="Certificate">74 days</td>
+      <td class="ok" data-label="Domain">301 days</td>
+    </tr></tbody></table></div></section>
   
-  <section><h2>DNS &amp; email</h2><table><thead><tr><th>Domain</th><th>SPF</th><th>DMARC</th><th>DKIM</th><th>Mail servers</th><th>Nameservers</th></tr></thead><tbody><tr>
+  <section><h2>Email protection</h2><div class="panel scroll"><table><thead><tr><th>Domain</th><th>SPF</th><th>DMARC</th><th>DKIM</th><th>Mail servers</th><th>Nameservers</th></tr></thead><tbody><tr>
       <td>bakery.example</td><td class="ok" title="v=spf1 mx -all">-all</td><td class="ok" title="v=DMARC1; p=reject; rua=mailto:dmarc@bakery.example">p=reject</td>
       <td class="ok">default</td>
       <td class="muted">mail.bakery.example</td>
@@ -242,43 +263,66 @@ Watch the reports for 2–4 weeks, then move to p=quarantine and p=reject.</pre>
       <td>clinic.example</td><td class="ok" title="v=spf1 mx ~all">~all</td><td class="amber" title="">missing</td>
       <td class="ok">default</td>
       <td class="muted">mail.clinic.example</td>
-      <td class="muted">ns1.dns.example, ns2.dns.example</td></tr></tbody></table></section>
-  <section><h2>Repositories</h2><table><thead><tr><th>Repository</th><th>Branch</th><th>Uncommitted</th><th>Unpushed</th><th>Ahead / behind</th><th>Last commit</th><th>Fetched</th></tr></thead><tbody><tr>
-      <td><code>~/code/bakery-site</code> <div class="muted">github.com/studio/bakery-site</div></td>
+      <td class="muted">ns1.dns.example, ns2.dns.example</td></tr></tbody></table></div></section>
+  <section><h2>Repositories</h2><div class="panel scroll"><table><thead><tr><th>Repository</th><th>Branch</th><th>Uncommitted</th><th>Unpushed</th><th>Ahead / behind</th><th>Last commit</th><th>Fetched</th></tr></thead><tbody><tr>
+      <td><code>~/code/bakery-site</code> <div class="soft">github.com/studio/bakery-site</div></td>
       <td>main</td>
       <td class="">0</td>
       <td class="">0</td>
       <td>+0 / −0</td>
-      <td>3d</td>
-      <td>never</td>
+      <td>3 days</td>
+      <td>Never</td>
     </tr><tr>
-      <td><code>~/code/clinic-portal</code> <div class="muted">github.com/studio/clinic-portal</div></td>
+      <td><code>~/code/clinic-portal</code> <div class="soft">github.com/studio/clinic-portal</div></td>
       <td>main</td>
       <td class="">0</td>
       <td class="amber">1</td>
       <td>+1 / −0</td>
-      <td>21d</td>
-      <td>never</td>
+      <td>21 days</td>
+      <td>Never</td>
     </tr><tr>
-      <td><code>~/code/quotes-tool</code> <span class="badge amber">no remote</span><div class="muted">no remote</div></td>
+      <td><code>~/code/quotes-tool</code> <span class="tag amber">no remote</span></td>
       <td>main</td>
       <td class="">0</td>
       <td class="">0</td>
-      <td>—</td>
-      <td>40d</td>
-      <td>never</td>
-    </tr></tbody></table></section>
+      <td>–</td>
+      <td>40 days</td>
+      <td>Never</td>
+    </tr></tbody></table></div></section>
   
-  <footer>Generated by Boma. Secret values are never read into this report: only file names, line numbers and credential types.
-  Snooze a finding with <code>boma snooze &lt;key&gt; 30</code>.</footer>
+  <footer>4 sites and 3 repositories checked. This report never contains secret values, only file names, line numbers and credential types.</footer>
 </main>
 <script>
-  // Choose a severity to see only those findings; choose it again to see them all.
-  const chips = [...document.querySelectorAll('[data-filter]')];
-  for (const chip of chips) chip.addEventListener('click', () => {
-    const on = chip.getAttribute('aria-pressed') !== 'true';
-    for (const c of chips) c.setAttribute('aria-pressed', String(on && c === chip));
-    for (const s of document.querySelectorAll('[data-sev]')) s.hidden = on && s.dataset.sev !== chip.dataset.filter;
-  });
+  const $ = (s) => [...document.querySelectorAll(s)];
+  const items = $('.findings .item'), chips = $('[data-filter]'), client = document.querySelector('#client'), all = document.querySelector('#expand');
+  let sev = 'all';
+  function show() {
+    for (const c of chips) c.setAttribute('aria-pressed', String(c.dataset.filter === sev));
+    for (const i of items) i.hidden = (sev !== 'all' && i.dataset.sev !== sev) || (!!client?.value && i.dataset.client !== client.value);
+    for (const g of $('.findings .group')) g.hidden = !g.querySelector('.item:not([hidden])');
+    const none = document.querySelector('.none-left');
+    if (none) none.hidden = items.some((i) => !i.hidden);
+    label();
+  }
+  const seen = () => items.filter((i) => !i.hidden);
+  function label() { if (all) all.textContent = seen().length && seen().every((i) => i.open) ? 'Close all' : 'Open all'; }
+  for (const c of chips) c.addEventListener('click', () => { sev = c.dataset.filter; show(); });
+  client?.addEventListener('change', show);
+  all?.addEventListener('click', () => { const open = all.textContent === 'Open all'; for (const i of seen()) i.open = open; label(); });
+  for (const i of items) i.addEventListener('toggle', label);
+  if (navigator.clipboard) for (const b of $('.copy')) {
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.parentElement.querySelector('pre').textContent); b.textContent = 'Copied'; }
+      catch { b.textContent = "Couldn't copy"; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+  }
+  // Paper can't be clicked, so print with everything open, then put it back.
+  let was = [];
+  addEventListener('beforeprint', () => { was = items.map((i) => i.open); for (const i of items) i.open = true; });
+  addEventListener('afterprint', () => items.forEach((i, n) => { i.open = was[n]; }));
+  for (const t of $('.tools')) t.hidden = false;
+  show();
 </script>
 </body></html>

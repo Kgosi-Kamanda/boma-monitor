@@ -6,7 +6,7 @@ Boma checks your websites, domains and git repositories, and tells you only when
 
 [![A Boma report listing three urgent findings](docs/report.png)](https://kgosi-kamanda.github.io/boma-monitor/)
 
-**[Open the live sample report](https://kgosi-kamanda.github.io/boma-monitor/)** and choose red, amber or info to filter it. The companies in it don't exist. To build it yourself, run `npm run demo`.
+**[Open the live sample report](https://kgosi-kamanda.github.io/boma-monitor/)** and choose red, amber or info to filter it. The companies in it don't exist. It rebuilds itself on the first of each month. To build it yourself, run `npm run demo`.
 
 ## What it checks
 
@@ -73,3 +73,7 @@ npm test
 ```
 
 The tests build a deliberately messy set of git repositories and check that Boma finds each problem. They also check that no secret value reaches the report.
+
+## Licence
+
+[MIT](LICENSE). Use it, change it and share it, as long as you keep the copyright notice.
